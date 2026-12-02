@@ -1,10 +1,10 @@
 <library path="moveit_toolkit_plugins">
 
-  <class name="moveit_toolkit_planner_adapters/RecordTrajectory" 
-         type="moveit_toolkit_planner_adapters::RecordTrajectory" 
-         base_class_type="planning_request_adapter::PlanningRequestAdapter">
-    <description>
-    </description>
-  </class>
+    <class name="moveit_toolkit_planner_adapters/RecordTrajectory"
+        type="moveit_toolkit_planner_adapters::RecordTrajectory"
+        base_class_type="planning_interface::PlanningResponseAdapter">
+        <description>
+        </description>
+    </class>
 
 </library>
