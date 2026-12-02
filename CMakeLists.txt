@@ -7,9 +7,11 @@ endif()
 
 set(PACKAGE_DEPENDS
     ament_cmake
+    ament_cmake_python 
     moveit_msgs
     pluginlib
     rclcpp
+    rclpy
     Boost
     moveit_core
     moveit_ros
@@ -19,6 +21,8 @@ foreach(DEPEND ${PACKAGE_DEPENDS})
     find_package(${DEPEND} REQUIRED)
 endforeach()
 
+ament_python_install_package(${PROJECT_NAME})
+
 set(PLUGIN_LIB_NAME moveit_toolkit_plugins)
 set(SOURCE_FILES
     src/record_trajectory.cpp
@@ -26,6 +30,11 @@ set(SOURCE_FILES
 
 add_library(${PLUGIN_LIB_NAME} SHARED ${SOURCE_FILES})
 ament_target_dependencies(${PLUGIN_LIB_NAME} ${PACKAGE_DEPENDS})
+
+install(PROGRAMS
+  ${PROJECT_NAME}/plot_test.py
+  DESTINATION lib/${PROJECT_NAME}
+)
 
 install(
   TARGETS ${PLUGIN_LIB_NAME}
